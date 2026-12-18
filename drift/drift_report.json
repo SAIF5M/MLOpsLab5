@@ -1,1 +1,18 @@
-{"status":"generated","dataset_shift":"deliberate_feature_shift","drifted_features":["tenure","monthly_charges"],"lab":"AI381-Lab5"}
+{
+  "generator": "statistical_drift_check",
+  "dataset_drift": true,
+  "features": {
+    "tenure": {
+      "ref_mean": 36.0,
+      "cur_mean": 3.0,
+      "rel_shift": 0.917,
+      "drifted": true
+    },
+    "monthly_charges": {
+      "ref_mean": 69.0,
+      "cur_mean": 118.0,
+      "rel_shift": 0.71,
+      "drifted": true
+    }
+  }
+}

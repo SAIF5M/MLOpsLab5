@@ -1,4 +1,18 @@
-name: mlops-service-availability
-objective: 99.5%
-window: 7d
-alert_expr: 'sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.005'
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: mlops-service-slo-alert
+  namespace: monitoring
+spec:
+  groups:
+    - name: mlops.slo
+      rules:
+        - record: mlops:availability:ratio_7d
+          expr: 1 - (sum(rate(http_requests_total{job="mlops-service",status=~"5.."}[5m])) / clamp_min(sum(rate(http_requests_total{job="mlops-service"}[5m])), 1))
+        - alert: MLOpsServiceSLOBurnRateHigh
+          expr: (sum(rate(http_requests_total{job="mlops-service",status=~"5.."}[5m])) / clamp_min(sum(rate(http_requests_total{job="mlops-service"}[5m])), 1)) > 0.005
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "MLOps service error budget burning (SLO 99.5%)"

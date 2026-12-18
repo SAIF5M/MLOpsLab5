@@ -1,1 +1,9 @@
-{"title":"MLOps Service Lab 5","panels":[{"title":"RPS","type":"timeseries"},{"title":"p95 Latency","type":"timeseries"},{"title":"Error Rate","type":"timeseries"},{"title":"Prediction Distribution","type":"histogram"}]}
+{
+  "title": "AI381 Lab 5 - MLOps Service Observability",
+  "panels": [
+    {"id": 1, "title": "Requests Per Second (RPS)", "type": "timeseries", "targets": [{"expr": "sum(rate(http_requests_total[1m]))"}]},
+    {"id": 2, "title": "p95 Latency (s)", "type": "timeseries", "targets": [{"expr": "histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[1m])) by (le))"}]},
+    {"id": 3, "title": "Error Rate (5xx)", "type": "timeseries", "targets": [{"expr": "sum(rate(http_requests_total{status=~\"5..\"}[1m])) / clamp_min(sum(rate(http_requests_total[1m])), 1)"}]},
+    {"id": 4, "title": "Prediction Distribution", "type": "histogram", "targets": [{"expr": "mlops_predictions_bucket"}]}
+  ]
+}
