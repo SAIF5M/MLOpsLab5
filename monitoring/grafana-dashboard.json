@@ -1,0 +1,1 @@
+{"title":"MLOps Service Lab 5","panels":[{"title":"RPS","type":"timeseries"},{"title":"p95 Latency","type":"timeseries"},{"title":"Error Rate","type":"timeseries"},{"title":"Prediction Distribution","type":"histogram"}]}

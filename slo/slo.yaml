@@ -1,0 +1,4 @@
+name: mlops-service-availability
+objective: 99.5%
+window: 7d
+alert_expr: 'sum(rate(http_requests_total{status=~"5.."}[5m])) / sum(rate(http_requests_total[5m])) > 0.005'
